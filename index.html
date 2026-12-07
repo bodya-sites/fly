@@ -101,7 +101,7 @@ h1,h2,h3,p{margin:0}
 .fwd{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;border:1.5px solid #F5F2E8;border-radius:999px;padding:10px 20px;background:#000;color:#F5F2E8;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .hfly{width:min(880px,100%)}.h1{margin-top:-150px}.hbox{min-height:300px}
 @media (min-width:761px){.hud .hd{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s}.hroom{margin-top:-56px!important;min-height:calc(100cqh + 56px)!important}.scene{container-type:size}.hfly{width:min(100%,calc((110cqh - 303px)*1.21));margin-top:-40px}.h1{margin-top:max(-90px,calc((100cqh - 180px)*-.1))}}
-@media (max-width:760px){.world{height:auto;min-height:0;overflow:visible}.hd{position:static}.scene{position:relative;inset:auto;display:block;padding:0;overflow:visible;scale:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}.fit{scale:none}.dots,.fwd,.warp,.visor{display:none}.hdn{display:none!important}.hroom{min-height:760px;padding:64px 24px 40px!important}.room{opacity:.55}.holo{width:300px;padding:18px}.fxv{width:300px;height:300px}.hv{font-size:38px}.dv2{width:120px}.stp span{display:none}.world{overflow-x:clip}.hfly{width:116%;margin:0 -8%}.h1{margin-top:-11vw}.hbox{min-height:0}.fit>section:not(#top)>div{padding-top:56px!important;padding-bottom:56px!important}#hands .rv{gap:32px!important}.cell{width:24vw}.bk{top:16px}}
+@media (max-width:760px){.world{height:auto;min-height:0;overflow:visible}.hd{position:static}.scene{position:relative;inset:auto;display:block;padding:0;overflow:visible;scale:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}.fit{scale:none}.dots,.fwd,.warp,.visor{display:none}.hdn{display:none!important}.hroom{min-height:800px;padding:72px 24px!important}.room{opacity:.55}.holo{width:300px;padding:18px}.fxv{width:260px;height:260px}.hv{font-size:38px}.dv2{width:120px}.stp span{display:none}.world{overflow-x:clip}.hfly{width:116%;margin:0 -8%}.h1{margin-top:-11vw}.hbox{min-height:0}#top{padding:8px 24px 72px!important}#buy>div,#swarm>div{padding:72px 24px!important;gap:40px!important}.fin>div{padding:128px 24px 72px!important}.cap2{font-size:11px;letter-spacing:.14em;gap:10px;white-space:nowrap}.cap2 i{width:28px}#hands .rv{gap:32px!important}.cell{width:24vw}.bk{top:16px}}
 .ov{position:absolute;inset:0;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .55s ease .1s,visibility 0s}
 .deep .ov{transform:scale(4.5);opacity:0;visibility:hidden;pointer-events:none;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .55s ease .1s,visibility 0s .9s}
 .page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
@@ -253,7 +253,7 @@ h1,h2,h3,p{margin:0}
 </div></div>
 
 <div class="scene" data-s="5"><div class="fit">
-<section style="padding: 64px 0 0; display: flex; flex-direction: column; align-items: center">
+<section class="fin" style="padding: 64px 0 0; display: flex; flex-direction: column; align-items: center">
 <img src="assets/s3.webp" alt="Lamp sticker" style="position: relative; z-index: 1; width: clamp(110px, 14vw, 170px); height: auto; rotate: -8deg; margin-bottom: -70px; filter: drop-shadow(0 6px 0 rgba(0,0,0,.35))">
 <div style="width: 100%; box-sizing: border-box; position: relative; background: #FFD400; color: #000; border-radius: 50% 50% 0 0 / 220px 220px 0 0; padding: 150px 24px 112px; display: flex; flex-direction: column; gap: 32px; align-items: center; text-align: center">
 <img class="dk wide" src="assets/s2.webp" alt="" style="left: 7%; top: 30%; rotate: -12deg">
@@ -275,7 +275,7 @@ h1,h2,h3,p{margin:0}
 
 
 <script>
-const BL = {"3503d3ceb57e3db3e7f534dc19d5d2d7": "assets/s1.webp", "fc0e37d277378620d859bbfcb23b86ad": "assets/orb_void.webp", "c642f54e91d9b3fcf959f9d9640887bb": "assets/fx6.mp4", "ebd315d5434677c229bf744ba0a6b4c7": "assets/fx1.mp4", "f2b8d22b0c6fe0d358cb4a116a0682a9": "assets/s3.webp", "b172430117f4ad73197f179613a65a13": "assets/fly_anim.webp", "290d5c82d95ebab2cbcc71be75a069ab": "assets/orb_burn.webp", "b4b44486f03a8ba81f479bd492f1a2b7": "assets/s2.webp", "e0d8fcd878df706cec3d0bbe91bc4bf7": "assets/orb_mint.webp", "1f10c7927f7c3f68fe843c25cb408879": "assets/s6.webp", "0fa24804ea34cd96a0d9e7c3b4228d1d": "assets/fly.webm", "b32daa7ab4d43fc4e21bc75e22b91581": "assets/s5.webp", "e74243de3fdf4d17421083a421b1b64e": "assets/orb_halo.webp", "ae86f733003876cc05e5cfb40e0b2f0f": "assets/fly.webp", "c3e5ac6aa94260064140881f9fa12cbf": "assets/orb_arc.webp", "dd2dd6e83322a49d958e4c81191d7324": "assets/s7.webp", "8fbfccfc19150bc106b13826a1010b91": "assets/fx2.mp4", "445bbe56f4c92a90b7f1d23e3f824723": "assets/fx5.mp4", "3b920e0fba6a8c5c2d6817b02ba58d36": "assets/orb_zero.webp", "837dd83742dda07e513907fd9c9624aa": "assets/s8.webp", "176ca148b9e9087aa930623a3564d45c": "assets/s4.webp", "625f6b62e10bef94e24d52e34f04fe1c": "assets/fx4.mp4", "34b75f59a9bc7de8199df54f138c267e": "assets/fx3.mp4"};
+const BL = {"837dd83742dda07e513907fd9c9624aa": "assets/s8.webp", "176ca148b9e9087aa930623a3564d45c": "assets/s4.webp", "e0d8fcd878df706cec3d0bbe91bc4bf7": "assets/orb_mint.webp", "0fa24804ea34cd96a0d9e7c3b4228d1d": "assets/fly.webm", "ae86f733003876cc05e5cfb40e0b2f0f": "assets/fly.webp", "290d5c82d95ebab2cbcc71be75a069ab": "assets/orb_burn.webp", "b4b44486f03a8ba81f479bd492f1a2b7": "assets/s2.webp", "b172430117f4ad73197f179613a65a13": "assets/fly_anim.webp", "fc0e37d277378620d859bbfcb23b86ad": "assets/orb_void.webp", "c642f54e91d9b3fcf959f9d9640887bb": "assets/fx6.mp4", "ebd315d5434677c229bf744ba0a6b4c7": "assets/fx1.mp4", "625f6b62e10bef94e24d52e34f04fe1c": "assets/fx4.mp4", "3503d3ceb57e3db3e7f534dc19d5d2d7": "assets/s1.webp", "3b920e0fba6a8c5c2d6817b02ba58d36": "assets/orb_zero.webp", "b32daa7ab4d43fc4e21bc75e22b91581": "assets/s5.webp", "34b75f59a9bc7de8199df54f138c267e": "assets/fx3.mp4", "f2b8d22b0c6fe0d358cb4a116a0682a9": "assets/s3.webp", "1f10c7927f7c3f68fe843c25cb408879": "assets/s6.webp", "dd2dd6e83322a49d958e4c81191d7324": "assets/s7.webp", "8fbfccfc19150bc106b13826a1010b91": "assets/fx2.mp4", "e74243de3fdf4d17421083a421b1b64e": "assets/orb_halo.webp", "445bbe56f4c92a90b7f1d23e3f824723": "assets/fx5.mp4", "c3e5ac6aa94260064140881f9fa12cbf": "assets/orb_arc.webp"};
 let apply = () => {};
 class DCLogic { constructor() { this.props = {}; } setState(u) { Object.assign(this.state, u); apply(); } }
 
@@ -332,8 +332,8 @@ const frame = (now) => {
     el.style.opacity = Math.min(1, (far + 30 - v[2]) / 30, (v[2] - 3) / 6).toFixed(3);
     el.style.transform = 'translate(' + ((x + lack) / dpr).toFixed(1) + 'px,' + (y / dpr).toFixed(1) + 'px) translate(-50%,-50%) scale(' + sc.toFixed(3) + ')'; });
   const dz = wide ? 19 : 30;
-  pin('.fxv', X, CY, 0, 10.5 * Math.sin(yaw0) + dz * Math.cos(yaw0), 2.4, 50, 0.5, 0.33);
-  pin('.holo', -3.5, 6.2, 1, (-2 * Math.sin(yaw0) + (dz + 1) * Math.cos(yaw0)) * (wide ? 1.15 : 1), 3, 20, 0.5, 0.62, wide);
+  pin('.fxv', X, CY, 0, 10.5 * Math.sin(yaw0) + dz * Math.cos(yaw0), 2.4, 50, 0.5, 0.3);
+  pin('.holo', -3.5, 6.2, 1, (-2 * Math.sin(yaw0) + (dz + 1) * Math.cos(yaw0)) * (wide ? 1.15 : 1), 3, wide ? 20 : 40, 0.5, 0.6, wide);
 };
 this.raf = requestAnimationFrame(frame);
 }
