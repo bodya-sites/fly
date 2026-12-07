@@ -98,7 +98,15 @@ h1,h2,h3,p{margin:0}
 .nd::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #F5F2E8;transition:background .3s ease,scale .3s ease}
 .nd.cur::before{opacity:0}
 .guide{position:absolute;left:50%;top:calc(var(--z)*32px + 16px);translate:-50% -50%;width:54px;pointer-events:none;transition:top 1.1s cubic-bezier(.6,0,.3,1)}
-.fwd{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;border:1.5px solid #F5F2E8;border-radius:999px;padding:10px 20px;background:#000;color:#F5F2E8;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.fwd{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;border:1.5px solid #F5F2E8;border-radius:999px;width:52px;height:52px;padding:0;display:grid;place-items:center;background:#000;color:#F5F2E8;cursor:pointer;transition:border-color .25s ease,color .25s ease}
+.fwd:hover{border-color:#FFD400;color:#FFD400}.fwd svg{width:22px;height:22px;transition:rotate .45s cubic-bezier(.2,.7,.2,1)}
+/* the two chevrons fall one after the other, so the icon reads as 'keep going' */
+.fwd path{animation:fwd 1.7s ease-in-out infinite}.fwd path+path{animation-delay:.22s}
+@keyframes fwd{0%{opacity:0;translate:0 -5px}35%{opacity:1;translate:0 0}75%,100%{opacity:0;translate:0 5px}}
+.fwd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* last scene: the same icon points back up */
+.dots:has(.nd:nth-of-type(5).cur)~.fwd svg{rotate:180deg}
+@media (prefers-reduced-motion:reduce){.fwd path{animation:none}}
 .hfly{width:min(880px,100%)}.h1{margin-top:-150px}.hbox{min-height:300px}
 @media (min-width:761px){.hud .hd{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s}.hroom{margin-top:-56px!important;min-height:calc(100cqh + 56px)!important}.scene{container-type:size}.hfly{width:min(100%,calc((110cqh - 303px)*1.21));margin-top:-40px}.h1{margin-top:max(-90px,calc((100cqh - 180px)*-.1))}}
 @media (max-width:760px){.world{height:auto;min-height:0;overflow:visible}.hd{position:static}.scene{position:relative;inset:auto;display:block;padding:0;overflow:visible;scale:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}.fit{scale:none}.dots,.fwd,.warp,.visor{display:none}.hdn{display:none!important}.hroom{min-height:800px;padding:72px 24px!important}.room{opacity:.55}.holo{width:300px;padding:18px}.fxv{width:260px;height:260px}.hv{font-size:38px}.dv2{width:120px}.stp span{display:none}.world{overflow-x:clip}.hfly{width:116%;margin:0 -8%}.h1{margin-top:-11vw}.hbox{min-height:0}#top{padding:8px 24px 72px!important}#buy>div,#swarm>div{padding:72px 24px!important;gap:40px!important}.fin>div{padding:128px 24px 72px!important}.cap2{font-size:11px;letter-spacing:.14em;gap:10px;white-space:nowrap}.cap2 i{width:28px}#hands .rv{gap:32px!important}.cell{width:24vw}.bk{top:16px}}
@@ -270,12 +278,12 @@ h1,h2,h3,p{margin:0}
 </div></div>
 <div class="warp" aria-hidden="true"></div>
 <nav class="dots" aria-label="Sections"><button class="nd" data-s="1" data-on-click="to1" aria-label="Start"></button><button class="nd" data-s="2" data-on-click="to2" aria-label="Six hands"></button><button class="nd" data-s="3" data-on-click="to3" aria-label="How to buy"></button><button class="nd" data-s="4" data-on-click="to4" aria-label="Join the swarm"></button><button class="nd" data-s="5" data-on-click="to5" aria-label="To the lamp"></button><img class="guide" src="assets/fly.webp" alt=""></nav>
-<button class="fwd" data-on-click="fwd"><span id="fwdLabel">Fly on ↓</span></button>
+<button class="fwd" data-on-click="fwd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg><span><span id="fwdLabel">Fly on</span></span></button>
 </div>
 
 
 <script>
-const BL = {"837dd83742dda07e513907fd9c9624aa": "assets/s8.webp", "176ca148b9e9087aa930623a3564d45c": "assets/s4.webp", "e0d8fcd878df706cec3d0bbe91bc4bf7": "assets/orb_mint.webp", "0fa24804ea34cd96a0d9e7c3b4228d1d": "assets/fly.webm", "ae86f733003876cc05e5cfb40e0b2f0f": "assets/fly.webp", "290d5c82d95ebab2cbcc71be75a069ab": "assets/orb_burn.webp", "b4b44486f03a8ba81f479bd492f1a2b7": "assets/s2.webp", "b172430117f4ad73197f179613a65a13": "assets/fly_anim.webp", "fc0e37d277378620d859bbfcb23b86ad": "assets/orb_void.webp", "c642f54e91d9b3fcf959f9d9640887bb": "assets/fx6.mp4", "ebd315d5434677c229bf744ba0a6b4c7": "assets/fx1.mp4", "625f6b62e10bef94e24d52e34f04fe1c": "assets/fx4.mp4", "3503d3ceb57e3db3e7f534dc19d5d2d7": "assets/s1.webp", "3b920e0fba6a8c5c2d6817b02ba58d36": "assets/orb_zero.webp", "b32daa7ab4d43fc4e21bc75e22b91581": "assets/s5.webp", "34b75f59a9bc7de8199df54f138c267e": "assets/fx3.mp4", "f2b8d22b0c6fe0d358cb4a116a0682a9": "assets/s3.webp", "1f10c7927f7c3f68fe843c25cb408879": "assets/s6.webp", "dd2dd6e83322a49d958e4c81191d7324": "assets/s7.webp", "8fbfccfc19150bc106b13826a1010b91": "assets/fx2.mp4", "e74243de3fdf4d17421083a421b1b64e": "assets/orb_halo.webp", "445bbe56f4c92a90b7f1d23e3f824723": "assets/fx5.mp4", "c3e5ac6aa94260064140881f9fa12cbf": "assets/orb_arc.webp"};
+const BL = {"c3e5ac6aa94260064140881f9fa12cbf": "assets/orb_arc.webp", "8fbfccfc19150bc106b13826a1010b91": "assets/fx2.mp4", "625f6b62e10bef94e24d52e34f04fe1c": "assets/fx4.mp4", "1f10c7927f7c3f68fe843c25cb408879": "assets/s6.webp", "e74243de3fdf4d17421083a421b1b64e": "assets/orb_halo.webp", "e0d8fcd878df706cec3d0bbe91bc4bf7": "assets/orb_mint.webp", "b172430117f4ad73197f179613a65a13": "assets/fly_anim.webp", "837dd83742dda07e513907fd9c9624aa": "assets/s8.webp", "ae86f733003876cc05e5cfb40e0b2f0f": "assets/fly.webp", "b32daa7ab4d43fc4e21bc75e22b91581": "assets/s5.webp", "445bbe56f4c92a90b7f1d23e3f824723": "assets/fx5.mp4", "0fa24804ea34cd96a0d9e7c3b4228d1d": "assets/fly.webm", "c642f54e91d9b3fcf959f9d9640887bb": "assets/fx6.mp4", "290d5c82d95ebab2cbcc71be75a069ab": "assets/orb_burn.webp", "3503d3ceb57e3db3e7f534dc19d5d2d7": "assets/s1.webp", "34b75f59a9bc7de8199df54f138c267e": "assets/fx3.mp4", "b4b44486f03a8ba81f479bd492f1a2b7": "assets/s2.webp", "fc0e37d277378620d859bbfcb23b86ad": "assets/orb_void.webp", "f2b8d22b0c6fe0d358cb4a116a0682a9": "assets/s3.webp", "dd2dd6e83322a49d958e4c81191d7324": "assets/s7.webp", "3b920e0fba6a8c5c2d6817b02ba58d36": "assets/orb_zero.webp", "ebd315d5434677c229bf744ba0a6b4c7": "assets/fx1.mp4", "176ca148b9e9087aa930623a3564d45c": "assets/s4.webp"};
 let apply = () => {};
 class DCLogic { constructor() { this.props = {}; } setState(u) { Object.assign(this.state, u); apply(); } }
 
@@ -364,7 +372,7 @@ const rot = () => Math.round(Math.random() * 30 - 15) + 'deg';
 const put = (o) => this.setState({ placed: this.state.placed.concat(o).slice(-40) });
 return {
 hud: this.state.cur === 1 ? 'hud' : '', warp: this.state.warp || '', cur: this.state.cur, deep: this.state.open ? 1 : 0, ...scenes,
-fwd: () => this.go(last ? 0 : this.state.cur + 1), fwdLabel: last ? 'Back to the start \u2191' : 'Fly on \u2193',
+fwd: () => this.go(last ? 0 : this.state.cur + 1), fwdLabel: last ? 'Back to the start' : 'Fly on',
 wmove: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--wx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); el.style.setProperty('--wy', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); this.mx = (e.clientX - r.left) / r.width * 2 - 1; this.my = (e.clientY - r.top) / r.height * 2 - 1; },
 // one notch of the wheel = one scene; the lock stops a single long swipe from skipping several
 wheel: (e) => { const now = Date.now(); if (window.innerWidth <= 760 || Math.abs(e.deltaY) < 8 || now - (this.lock || 0) < 1100) return; this.lock = now; const d = e.deltaY > 0 ? 1 : -1, a = this.state.active + d; if (this.state.cur === 1 && a >= 0 && a <= 5) this.setState({ active: a }); else this.go(this.state.cur + d); },
