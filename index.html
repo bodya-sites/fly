@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$FLY: meme token concept site</title>
+<meta name="claude:search" content="Concept landing page for a fictional meme token called $FLY, built around a golden six-armed 3D fly. Visitors fly through five full-screen scenes with the mouse wheel, ride past six glowing effects in space, read how to buy, and stick crypto stickers onto the fly. Dark space look with yellow accents; a portfolio showcase site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html{background:#000}
+
+body{margin:0;background:#000}
+a{color:#F5F2E8;text-decoration:none}a:hover{color:#FFD400}
+h1,h2,h3,p{margin:0}
+.fly{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 100%);mask-image:radial-gradient(closest-side,#000 80%,transparent 100%)}
+.stage{--mx:0;--my:0;--px:-200;--py:-200}
+.tilt{transform:perspective(1000px) rotateY(calc(var(--mx)*12deg)) rotateX(calc(var(--my)*-9deg));transition:transform .2s ease-out}
+.halo{position:absolute;left:0;top:0;z-index:4;width:56px;height:18px;box-sizing:border-box;border:4px solid #FFD400;border-radius:50%;pointer-events:none;translate:calc(var(--px)*1px - 50%) calc(var(--py)*1px - 46px);transition:translate .12s ease-out}
+.dot{position:absolute;box-sizing:border-box;width:clamp(22px,5vw,40px);height:clamp(22px,5vw,40px);translate:-50% -50%;border-radius:50%;background:#FFD400;color:#000;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(10px,2.2vw,15px);display:flex;align-items:center;justify-content:center;border:2px solid #000}
+.st{position:absolute;z-index:2;width:clamp(58px,17%,116px);height:auto;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4));animation:slap .35s ease-out}
+@keyframes slap{from{scale:2;opacity:0}to{scale:1;opacity:1}}
+.pick{width:68px;height:68px;padding:0;border:0;background:none;cursor:pointer;transition:translate .15s ease, rotate .15s ease}
+.pick:hover{translate:0 -5px;rotate:-6deg}
+.pick img{display:block;width:100%;height:100%;object-fit:contain}
+.stop{width:44px;height:44px;font-size:17px}
+.route{animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes rise{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
+@keyframes sink{to{scale:.84;opacity:.3}}
+.chip{font-family:Unbounded,sans-serif;font-weight:700;font-size:14px;line-height:1;min-height:44px;padding:0 16px;border:3px solid #F5F2E8;border-radius:10px;cursor:pointer;transition:translate .15s ease, rotate .15s ease}
+.chip:hover{translate:0 -4px;rotate:-3deg}
+.pill{transition:translate .2s ease}
+.pill:hover{translate:0 -3px}
+.aura{position:absolute;inset:-12% -6%;translate:6% -1.5%;opacity:0;animation:aura 12s ease-in-out infinite}
+@keyframes aura{0%,45%,100%{opacity:0}20%{opacity:.7}}
+.lit{position:relative;z-index:1}
+.born,.lit{-webkit-mask-image:none;mask-image:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flow{0%{left:34%;opacity:0}20%{opacity:1}70%{opacity:1}100%{left:80%;opacity:0}}
+.hand{position:absolute;left:50%;top:50%;width:14%;aspect-ratio:1/1;translate:-50% -50%;pointer-events:none;animation:ox 6s ease-in-out infinite alternate,oy 6s ease-in-out infinite alternate,show .7s ease both;animation-delay:var(--a),var(--b),var(--i)}
+@keyframes show{from{opacity:0}to{opacity:1}}
+.born{animation:born 1.6s ease 1.7s both}
+@keyframes born{from{filter:brightness(0);scale:.95}to{filter:brightness(1);scale:1}}
+.late{animation:late .8s ease both}
+@keyframes late{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes gone{to{opacity:0}}
+@keyframes ox{from{left:3%}to{left:97%}}
+@keyframes oy{from{top:30%;scale:.6;z-index:-1}to{top:74%;scale:1.25;z-index:2}}
+.o1{--a:0s;--b:-3s;--i:.3s}.o2{--a:-2s;--b:-5s;--i:.55s}.o3{--a:-4s;--b:-7s;--i:.8s}.o4{--a:-6s;--b:-9s;--i:1.05s}.o5{--a:-8s;--b:-11s;--i:1.3s}.o6{--a:-10s;--b:-13s;--i:1.55s}
+@keyframes burst{0%{scale:1;opacity:.9}100%{scale:1.9;opacity:0}}
+.orbit{animation:spin 50s linear infinite}
+.spoke{position:absolute;left:50%;top:50%;width:44%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent 30%,#3A3F4A 46%,#3A3F4A 60%,transparent 80%);transform-origin:0 50%}
+.spoke.on{background:linear-gradient(90deg,transparent 30%,currentColor 46%,currentColor 60%,transparent 80%);height:3px}
+.spoke i{position:absolute;top:-4px;left:14%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:currentColor;opacity:0}
+.spoke.on i{animation:flow 1.2s linear infinite}
+.cell{position:absolute;width:clamp(84px,27vw,150px);aspect-ratio:1/1;translate:-50% -50%;transition:scale .4s cubic-bezier(.2,1.4,.4,1);cursor:pointer}
+.cell video{display:block;width:100%;height:100%;border-radius:50%;opacity:.5;transition:opacity .3s ease;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
+.cell.on{scale:1.34;z-index:2}
+.cell.on video{opacity:1}
+.cell::before{content:"";position:absolute;inset:4%;border-radius:50%;border:1.5px solid currentColor;opacity:.3}
+.cell b{position:absolute;left:50%;bottom:4%;translate:-50% 0;box-sizing:border-box;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:#000;border:2px solid currentColor;font-family:Unbounded,sans-serif;font-weight:700;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+.cell::after{content:"";position:absolute;inset:14%;border-radius:50%;border:3px solid currentColor;opacity:0}
+.cell.on::after{animation:burst 1.1s ease-out 1}
+.cell{padding:0;border:0;background:none;font:inherit}
+.cell:focus-visible{outline:2px solid #F5F2E8;outline-offset:2px;border-radius:50%}
+.ring{display:block;width:clamp(54px,9vw,96px);height:clamp(16px,2.6vw,28px);box-sizing:border-box;border:4px solid #FFD400;border-radius:50%;animation:bob 3s ease-in-out infinite}
+.fxv{position:absolute;left:0;top:0;width:560px;height:560px;opacity:0;mix-blend-mode:screen;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);will-change:transform,opacity}
+.holos{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.holo{position:absolute;left:0;top:0;width:440px;opacity:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px 28px;box-sizing:border-box;will-change:transform,opacity;background:linear-gradient(currentColor,currentColor) 0 0/28px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 0/1.5px 28px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/28px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/1.5px 28px no-repeat}
+.hc{font-family:Unbounded,sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.hv{font-family:Unbounded,sans-serif;font-weight:900;font-size:56px;line-height:.95;text-transform:uppercase;white-space:nowrap;color:#F5F2E8}
+.holo p{font-size:19px;color:#D4D1C6;max-width:380px}
+.room{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fit{position:relative;z-index:1}
+.hroom{min-height:100cqh}
+.dv2{position:relative;width:170px;aspect-ratio:1;display:grid;place-items:center}
+.dv2 video{display:block;width:92%;height:92%;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000 84%,transparent 100%);mask-image:radial-gradient(closest-side,#000 84%,transparent 100%)}
+.dv2::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid currentColor;opacity:.4}
+.stl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:8px}
+.stl::before{content:"";position:absolute;left:0;right:0;top:5px;border-top:1px solid #F5F2E8;opacity:.25}
+.stp{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 0 8px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:left}
+.stp span{white-space:nowrap;color:#F5F2E8;opacity:.55;transition:opacity .3s ease}
+.stp i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;background:#000;transition:background .3s ease,scale .3s ease}
+.stp.on i{background:currentColor;scale:1.5}.stp.on span,.stp:hover span{opacity:1}
+.world{--wx:0;--wy:0;position:relative;height:100vh;min-height:640px;overflow:hidden}
+.hd{position:absolute;left:0;right:0;top:0;z-index:5;transition:opacity .5s ease,visibility 0s}
+.cap2{display:flex;align-items:center;justify-content:center;gap:16px;font-family:Unbounded,sans-serif;font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#F5F2E8}
+.cap2 i{width:56px;border-top:1px solid currentColor;opacity:.4}
+.scene{position:absolute;inset:0;box-sizing:border-box;padding:96px 0 64px;display:grid;place-items:center;place-content:center;grid-template-columns:100%;overflow:hidden;transition:scale 1.1s cubic-bezier(.6,0,.3,1),opacity .7s ease,visibility 0s}
+.scene.ahead{scale:.3;opacity:0;visibility:hidden;pointer-events:none;transition:scale 1.1s cubic-bezier(.6,0,.3,1),opacity .5s ease,visibility 0s 1.1s}
+.scene.passed{scale:3.2;opacity:0;visibility:hidden;pointer-events:none;transition:scale 1.1s cubic-bezier(.6,0,.3,1),opacity .5s ease,visibility 0s 1.1s}
+.fit{width:100%;scale:var(--fit,1)}
+.warp{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;translate:-50% -50%;pointer-events:none;opacity:0;z-index:4;background:repeating-conic-gradient(from 3deg,transparent 0 6.7deg,#D6E2FF 6.7deg 6.95deg,transparent 6.95deg 7deg),repeating-conic-gradient(from 40deg,transparent 0 10.75deg,#FFF1C9 10.75deg 10.95deg,transparent 10.95deg 11deg),repeating-conic-gradient(from 71deg,transparent 0 16.75deg,#FFFFFF 16.75deg 17deg);mask-image:radial-gradient(circle,transparent 12%,#000 34%,transparent 62%);-webkit-mask-image:radial-gradient(circle,transparent 12%,#000 34%,transparent 62%)}
+.warp.f0{animation:wf0 1s cubic-bezier(.5,0,.3,1)}.warp.f1{animation:wf1 1s cubic-bezier(.5,0,.3,1)}.warp.b0{animation:wb0 1s cubic-bezier(.5,0,.3,1)}.warp.b1{animation:wb1 1s cubic-bezier(.5,0,.3,1)}
+@keyframes wf0{0%{scale:.35;opacity:0}40%{opacity:.55}100%{scale:2.2;opacity:0}}@keyframes wf1{0%{scale:.35;opacity:0}40%{opacity:.55}100%{scale:2.2;opacity:0}}
+@keyframes wb0{0%{scale:2.2;opacity:0}40%{opacity:.55}100%{scale:.35;opacity:0}}@keyframes wb1{0%{scale:2.2;opacity:0}40%{opacity:.55}100%{scale:.35;opacity:0}}
+.dots{position:absolute;right:18px;top:50%;translate:0 -50%;z-index:5;display:flex;flex-direction:column}
+.nd{width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.nd::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #F5F2E8;transition:background .3s ease,scale .3s ease}
+.nd.cur::before{opacity:0}
+.guide{position:absolute;left:50%;top:calc(var(--z)*32px + 16px);translate:-50% -50%;width:54px;pointer-events:none;transition:top 1.1s cubic-bezier(.6,0,.3,1)}
+.fwd{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;border:1.5px solid #F5F2E8;border-radius:999px;padding:10px 20px;background:#000;color:#F5F2E8;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.hfly{width:min(880px,100%)}.h1{margin-top:-150px}.hbox{min-height:300px}
+@media (min-width:761px){.hud .hd{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s}.hroom{margin-top:-56px!important;min-height:calc(100cqh + 56px)!important}.scene{container-type:size}.hfly{width:min(100%,calc((110cqh - 303px)*1.21));margin-top:-40px}.h1{margin-top:max(-90px,calc((100cqh - 180px)*-.1))}}
+@media (max-width:760px){.world{height:auto;min-height:0;overflow:visible}.hd{position:static}.scene{position:relative;inset:auto;display:block;padding:0;overflow:visible;scale:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}.fit{scale:none}.dots,.fwd,.warp,.visor{display:none}.hdn{display:none!important}.hroom{min-height:760px;padding:64px 24px 40px!important}.room{opacity:.55}.holo{width:300px;padding:18px}.fxv{width:300px;height:300px}.hv{font-size:38px}.dv2{width:120px}.stp span{display:none}.world{overflow-x:clip}.hfly{width:116%;margin:0 -8%}.h1{margin-top:-11vw}.hbox{min-height:0}.fit>section:not(#top)>div{padding-top:56px!important;padding-bottom:56px!important}#hands .rv{gap:32px!important}.cell{width:24vw}.bk{top:16px}}
+.ov{position:absolute;inset:0;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .55s ease .1s,visibility 0s}
+.deep .ov{transform:scale(4.5);opacity:0;visibility:hidden;pointer-events:none;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .55s ease .1s,visibility 0s .9s}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.deep .page{pointer-events:auto}
+.dv{position:relative;flex:none;width:min(440px,70vw);aspect-ratio:1;display:flex;align-items:center;justify-content:center;opacity:0;scale:.3;pointer-events:none;transition:opacity .5s ease,scale .7s cubic-bezier(.6,0,.3,1)}
+.deep .dv{opacity:1;scale:1;transition:opacity .6s ease .35s,scale 1s cubic-bezier(.2,.8,.2,1) .25s}
+.dv video{display:block;width:88%;height:88%;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000 84%,transparent 100%);mask-image:radial-gradient(closest-side,#000 84%,transparent 100%)}
+.dv::before{content:"";position:absolute;inset:4%;border-radius:50%;border:2px solid currentColor;opacity:.4}
+.lead{transition:opacity .45s ease,translate .7s cubic-bezier(.6,0,.3,1),visibility 0s}
+.deep .lead{opacity:0;translate:-70px 0;visibility:hidden;transition:opacity .45s ease,translate .7s cubic-bezier(.6,0,.3,1),visibility 0s .7s}
+.bk{position:absolute;left:24px;top:48px;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.deep .bk{opacity:1;visibility:visible;transition:opacity .5s ease .5s,visibility 0s}
+.info{opacity:0;translate:0 18px;visibility:hidden;transition:opacity .4s ease,translate .4s ease,visibility 0s .4s}
+.deep .info{opacity:1;translate:0 0;visibility:visible;transition:opacity .5s ease .45s,translate .5s ease .45s,visibility 0s}
+.sky{--k:8;--zs:.04;--ds:.25;position:absolute;inset:-4%;pointer-events:none;translate:calc(var(--wx)*var(--k)*-1px) calc(var(--wy)*var(--k)*-1px);scale:calc(1 + var(--z)*var(--zs) + var(--d)*var(--ds));transition:translate .35s ease-out,scale 1.2s cubic-bezier(.6,0,.3,1)}
+.sky.a{background-image:radial-gradient(1.1px 1.1px at 84.3% 77.0%,#FFFFFF59,transparent),radial-gradient(1.1px 1.1px at 20.2% 79.2%,#FFFFFF59,transparent),radial-gradient(1.1px 1.1px at 78.1% 11.0%,#FFFFFF59,transparent),radial-gradient(1.1px 1.1px at 53.7% 87.5%,#FFFFFF8C,transparent),radial-gradient(1.2px 1.2px at 96.3% 94.6%,#FFFFFF59,transparent),radial-gradient(1.2px 1.2px at 64.4% 61.8%,#FFFFFF59,transparent),radial-gradient(1.3px 1.3px at 7.7% 20.3%,#FFFFFF8C,transparent),radial-gradient(1.0px 1.0px at 76.7% 33.3%,#FFFFFF8C,transparent),radial-gradient(1.2px 1.2px at 51.8% 63.5%,#FFFFFF8C,transparent),radial-gradient(1.1px 1.1px at 10.2% 64.9%,#FFFFFF59,transparent),radial-gradient(1.1px 1.1px at 97.6% 82.7%,#FFFFFF59,transparent),radial-gradient(1.3px 1.3px at 74.8% 51.2%,#C9D8FF80,transparent),radial-gradient(0.9px 0.9px at 75.6% 40.4%,#FFFFFF59,transparent),radial-gradient(1.3px 1.3px at 8.4% 3.6%,#C9D8FF80,transparent),radial-gradient(1.2px 1.2px at 22.1% 89.4%,#FFFFFF8C,transparent),radial-gradient(1.1px 1.1px at 40.2% 9.0%,#FFFFFF59,transparent),radial-gradient(1.2px 1.2px at 27.9% 10.4%,#FFFFFF59,transparent),radial-gradient(1.1px 1.1px at 74.8% 13.3%,#C9D8FF80,transparent),radial-gradient(1.0px 1.0px at 3.1% 46.6%,#FFFFFF8C,transparent),radial-gradient(1.1px 1.1px at 55.7% 45.0%,#FFFFFF59,transparent),radial-gradient(1.0px 1.0px at 75.9% 42.2%,#FFFFFF59,transparent),radial-gradient(1.1px 1.1px at 42.4% 22.4%,#C9D8FF80,transparent),radial-gradient(1.0px 1.0px at 31.2% 86.9%,#FFFFFF59,transparent),radial-gradient(1.0px 1.0px at 97.6% 59.8%,#C9D8FF80,transparent),radial-gradient(1.2px 1.2px at 97.0% 22.5%,#FFFFFF8C,transparent),radial-gradient(1.0px 1.0px at 33.6% 30.4%,#FFFFFF59,transparent);background-size:311px 311px}
+.sky.b{--k:20;--zs:.1;--ds:.6;background-image:radial-gradient(1.9px 1.9px at 87.7% 10.0%,#BFD2FFB3,transparent),radial-gradient(1.7px 1.7px at 38.4% 36.4%,#BFD2FFB3,transparent),radial-gradient(1.8px 1.8px at 44.7% 23.2%,#BFD2FFB3,transparent),radial-gradient(1.6px 1.6px at 12.2% 96.2%,#FFFFFFCC,transparent),radial-gradient(1.6px 1.6px at 51.2% 72.5%,#FFFFFFCC,transparent),radial-gradient(1.6px 1.6px at 21.7% 5.4%,#FFFFFFCC,transparent),radial-gradient(1.6px 1.6px at 61.6% 95.2%,#FFFFFFCC,transparent),radial-gradient(1.6px 1.6px at 95.0% 29.0%,#BFD2FFB3,transparent),radial-gradient(2.0px 2.0px at 10.2% 47.5%,#FFE9B0B3,transparent),radial-gradient(1.8px 1.8px at 78.0% 66.9%,#FFE9B0B3,transparent),radial-gradient(1.4px 1.4px at 53.2% 66.6%,#FFFFFFCC,transparent),radial-gradient(1.7px 1.7px at 13.0% 11.5%,#FFE9B0B3,transparent),radial-gradient(1.3px 1.3px at 92.2% 28.9%,#BFD2FFB3,transparent),radial-gradient(1.7px 1.7px at 37.5% 29.7%,#FFFFFFCC,transparent),radial-gradient(1.5px 1.5px at 54.7% 26.8%,#BFD2FFB3,transparent),radial-gradient(1.4px 1.4px at 69.9% 81.5%,#FFFFFFCC,transparent);background-size:487px 487px;animation:twinkle 5s ease-in-out infinite alternate}
+.sky.c{--k:38;--zs:.2;--ds:1.2;background-image:radial-gradient(2.9px 2.9px at 91.8% 65.9%,#FFFFFF,transparent),radial-gradient(2.9px 2.9px at 51.4% 62.6%,#FFF1C9,transparent),radial-gradient(2.6px 2.6px at 77.8% 96.3%,#FFF1C9,transparent),radial-gradient(2.7px 2.7px at 90.8% 95.4%,#D6E2FF,transparent),radial-gradient(2.6px 2.6px at 94.1% 95.2%,#FFFFFF,transparent),radial-gradient(3.0px 3.0px at 41.7% 54.2%,#FFFFFF,transparent),radial-gradient(3.1px 3.1px at 69.7% 81.4%,#FFF1C9,transparent);background-size:613px 613px;animation:twinkle 3.4s ease-in-out -1.2s infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.visor{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 18%,#FFFFFF0B 26%,transparent 34%),radial-gradient(ellipse 62% 78% at 50% 50%,transparent 80%,#8FB2FF1F 88%,transparent 96%),radial-gradient(ellipse 70% 88% at 50% 50%,transparent 58%,#000000B3 86%,#000 100%)}
+.wm{position:absolute;left:50%;top:1%;translate:-50% 0;z-index:0;font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(110px,27vw,400px);line-height:1;color:#14161B;white-space:nowrap;pointer-events:none}
+.load{position:absolute;left:50%;top:150px;translate:-50% 0;z-index:3;pointer-events:none;width:90px;height:30px;box-sizing:border-box;border:5px solid #FFD400;border-radius:50%;animation:bob 1s ease-in-out infinite,gone .7s ease 2s both}
+.dk.in{animation:show .6s ease 3.5s both}
+.dk{position:absolute;width:clamp(64px,9vw,130px);height:auto;translate:-50% -50%;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3));pointer-events:none}
+@media (max-width:760px){.dk.wide,.band{display:none}}
+.read{transition:color .3s ease}
+.n1{--d:0s}.n2{--d:.6s}.n3{--d:1.2s}.n4{--d:1.8s}.n5{--d:2.4s}.n6{--d:3s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (prefers-reduced-motion: reduce){.sky{animation:none;translate:none}.ov,.dv,.info,.lead,.bk,.sky,.scene{transition:none}.orbit,.spoke.on i,.cell.on::after,.ring,.born,.late,.dk.in{animation:none}.hand,.load,.warp{display:none}.aura{animation:none;opacity:.3}.route,.rv,.sink{animation:none}.st{animation:none}.tilt{transform:none}.halo{display:none}}
+</style>
+</head>
+<body>
+
+<div class="world" data-on-mousemove="wmove" data-on-wheel="wheel" style="--z: 0; --d: 0; font-family: Onest, system-ui, sans-serif; color: #F5F2E8; background: #000; font-size: 18px; line-height: 1.55; overflow: hidden">
+<div class="sky a" aria-hidden="true"></div><div class="sky b" aria-hidden="true"></div><div class="sky c" aria-hidden="true"></div><div class="visor" aria-hidden="true"></div>
+
+<header class="hd" style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<a href="#top" data-on-click="to1" style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 22px"><span style="color: #FFD400">$</span>FLY</a>
+<nav class="hdn" style="display: flex; flex-wrap: wrap; gap: 8px 36px; font-weight: 500; font-size: 16px">
+<a href="#hands" data-on-click="to2" style="padding: 12px 0">Six hands</a>
+<a href="#buy" data-on-click="to3" style="padding: 12px 0">How to buy</a>
+<a href="#swarm" data-on-click="to4" style="padding: 12px 0">Swarm</a>
+</nav>
+<a class="pill" href="#buy" data-on-click="to3" style="background: #FFD400; color: #000; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 16px">Buy $FLY</a>
+</header>
+
+<div class="scene" data-s="1"><div class="fit">
+<section id="top" class="stage" data-on-mousemove="move" data-on-mouseleave="rest" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 24px 16px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<span class="load" aria-hidden="true"></span>
+<div class="tilt sink hfly" style="position: relative; z-index: 1">
+<span data-if="alphaVideo" style="display: contents"><video class="fly born" style="position: relative; z-index: 1; width: 84%; margin: 0 auto" src="assets/fly.webm" poster="assets/fly.webp" autoplay loop muted playsinline aria-label="Golden six-armed fly with a halo, glass wings and crypto stickers on them"></video></span>
+<span data-if="noAlphaVideo" style="display: contents"><img class="fly born" style="position: relative; z-index: 1; width: 84%; margin: 0 auto" src="assets/fly_anim.webp" alt="Golden six-armed fly with a halo, glass wings and crypto stickers on them"></span>
+<span class="hand o1" aria-hidden="true"><img class="fly" src="assets/orb_mint.webp" alt=""></span>
+<span class="hand o2" aria-hidden="true"><img class="fly" src="assets/orb_zero.webp" alt=""></span>
+<span class="hand o3" aria-hidden="true"><img class="fly" src="assets/orb_burn.webp" alt=""></span>
+<span class="hand o4" aria-hidden="true"><img class="fly" src="assets/orb_arc.webp" alt=""></span>
+<span class="hand o5" aria-hidden="true"><img class="fly" src="assets/orb_void.webp" alt=""></span>
+<span class="hand o6" aria-hidden="true"><img class="fly" src="assets/orb_halo.webp" alt=""></span>
+</div>
+<h1 class="late h1" style="animation-delay: 2.7s; z-index: 2; text-shadow: 0 2px 24px #000, 0 0 60px #000; position: relative; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 5.4vw, 76px); line-height: 1.04; text-transform: uppercase">Style doesn't matter<br><span style="color: #FFD400">if you're a fly</span></h1>
+<p class="late" style="animation-delay: 3s; margin-top: 16px; max-width: 560px; font-size: 20px; color: #C9C6BC">Six hands, six energies, one halo. The meme token of Ethereum with a fair launch, zero tax and burned liquidity.</p>
+<div class="late" style="animation-delay: 3.2s; margin-top: 20px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<a class="pill" href="#buy" data-on-click="to3" style="background: #FFD400; color: #000; padding: 17px 32px; border-radius: 999px; font-weight: 600">Buy $FLY</a>
+<a class="pill" href="#hands" data-on-click="to2" style="border: 1px solid #F5F2E8; padding: 17px 32px; border-radius: 999px; font-weight: 600">Meet the hands</a>
+</div>
+<img class="dk wide in" src="assets/s2.webp" alt="" style="left: 7%; top: 30%; rotate: -11deg; width: 92px">
+<img class="dk wide in" src="assets/s3.webp" alt="" style="left: 93%; top: 44%; rotate: 9deg; width: 80px">
+<span class="halo" aria-hidden="true"></span>
+</section>
+</div></div>
+
+<div class="scene" data-s="2"><div class="fit">
+<section id="hands" class="hroom" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<h2 class="cap2"><span style="color: #FFD400">Six hands</span><i></i>Nothing hidden</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; gap: 12px">
+<button data-on-click="prev" aria-label="Previous hand" style="border: 1.5px solid #F5F2E8; border-radius: 999px; padding: 12px 22px; background: none; color: #F5F2E8; font: inherit; font-weight: 600; cursor: pointer">&larr;</button>
+<button data-on-click="next" style="border: 1.5px solid #F5F2E8; border-radius: 999px; padding: 12px 22px; background: none; color: #F5F2E8; font: inherit; font-weight: 600; cursor: pointer">Next hand &rarr;</button>
+</div>
+<nav class="stl" aria-label="Six hands">
+<button class="stp" data-stop="0" data-on-click="stops.0.go" style="color: #FFC83C"><i></i><span>1 Supply</span></button><button class="stp" data-stop="1" data-on-click="stops.1.go" style="color: #46D7FF"><i></i><span>2 Tax</span></button><button class="stp" data-stop="2" data-on-click="stops.2.go" style="color: #FF8228"><i></i><span>3 Liquidity</span></button><button class="stp" data-stop="3" data-on-click="stops.3.go" style="color: #5A96FF"><i></i><span>4 Contract</span></button><button class="stp" data-stop="4" data-on-click="stops.4.go" style="color: #A5ACFF"><i></i><span>5 Team bag</span></button><button class="stp" data-stop="5" data-on-click="stops.5.go" style="color: #FFDC5A"><i></i><span>6 Utility</span></button>
+</nav>
+</div>
+</section>
+</div><canvas class="room" aria-hidden="true"></canvas>
+<div class="holos"><video class="fxv" src="assets/fx1.mp4" autoplay loop muted playsinline aria-hidden="true"></video><div class="holo" style="color: #FFC83C"><div class="hc">1 Supply</div><div class="hv">1 billion</div><p>1,000,000,000 $FLY, all minted at launch. The mint function is gone for good.</p></div><video class="fxv" src="assets/fx2.mp4" autoplay loop muted playsinline aria-hidden="true"></video><div class="holo" style="color: #46D7FF"><div class="hc">2 Tax</div><div class="hv">0% / 0%</div><p>0% buy, 0% sell. The only fee you pay is gas.</p></div><video class="fxv" src="assets/fx3.mp4" autoplay loop muted playsinline aria-hidden="true"></video><div class="holo" style="color: #FF8228"><div class="hc">3 Liquidity</div><div class="hv">Burned</div><p>100% of the LP tokens were burned at launch. There is no key left to pull it.</p></div><video class="fxv" src="assets/fx4.mp4" autoplay loop muted playsinline aria-hidden="true"></video><div class="holo" style="color: #5A96FF"><div class="hc">4 Contract</div><div class="hv">Renounced</div><p>Ownership renounced and source verified on Etherscan. Read it yourself.</p></div><video class="fxv" src="assets/fx5.mp4" autoplay loop muted playsinline aria-hidden="true"></video><div class="holo" style="color: #A5ACFF"><div class="hc">5 Team bag</div><div class="hv">Zero</div><p>No presale, no team wallet, no vesting cliff waiting for you.</p></div><video class="fxv" src="assets/fx6.mp4" autoplay loop muted playsinline aria-hidden="true"></video><div class="holo" style="color: #FFDC5A"><div class="hc">6 Utility</div><div class="hv">None</div><p>None, and we will not pretend otherwise. You are buying a fly with a halo.</p></div></div></div>
+
+<div class="scene" data-s="3"><div class="fit">
+<section id="buy">
+<div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 48px">
+<img class="dk wide" src="assets/s7.webp" alt="" style="left: 96%; top: 11%; rotate: 10deg; width: 92px">
+<img class="dk wide" src="assets/s4.webp" alt="" style="left: 3%; top: 97%; rotate: -8deg; width: 84px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px 64px; align-items: flex-end; justify-content: space-between">
+<h2 style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(32px, 5vw, 72px); line-height: 1; text-transform: uppercase">The flight<br><span style="color: #FFD400">path</span></h2>
+<p style="max-width: 420px; color: #C9C6BC">Four stops between you and the lamp. A fly never goes in a straight line, but it always gets there.</p>
+</div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px">
+<div class="band" style="position: relative">
+<svg aria-hidden="true" viewBox="0 0 1200 180" preserveAspectRatio="none" style="display: block; width: 100%; height: 180px; overflow: visible"><path class="route" d="M0,140 C60,140 100,120 150,120 C230,120 240,30 300,40 C350,48 340,110 300,100 C262,90 290,50 360,56 C400,60 420,60 450,60 C560,60 620,150 750,120 C830,100 850,20 910,40 C955,55 940,110 900,96 C866,84 900,60 960,60 C1000,60 1020,60 1050,60 C1110,60 1150,90 1200,30" fill="none" stroke="#F5F2E8" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><circle r="8" fill="#FFD400"><animateMotion dur="9s" repeatCount="indefinite" path="M0,140 C60,140 100,120 150,120 C230,120 240,30 300,40 C350,48 340,110 300,100 C262,90 290,50 360,56 C400,60 420,60 450,60 C560,60 620,150 750,120 C830,100 850,20 910,40 C955,55 940,110 900,96 C866,84 900,60 960,60 C1000,60 1020,60 1050,60 C1110,60 1150,90 1200,30"></animateMotion></circle></svg>
+<span class="dot stop" style="left: 12.5%; top: 66.7%">1</span>
+<span class="dot stop" style="left: 37.5%; top: 33.3%">2</span>
+<span class="dot stop" style="left: 62.5%; top: 66.7%">3</span>
+<span class="dot stop" style="left: 87.5%; top: 33.3%">4</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 0">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center"><h3 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px"><span style="color: #FFD400">1</span> Get a wallet</h3><p style="color: #B4B8C2; max-width: 260px">MetaMask, Rabby or any wallet that speaks Ethereum.</p></div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center"><h3 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px"><span style="color: #FFD400">2</span> Load it</h3><p style="color: #B4B8C2; max-width: 260px">Buy ETH on any exchange and send it to your wallet. Keep a little for gas.</p></div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center"><h3 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px"><span style="color: #FFD400">3</span> Swap</h3><p style="color: #B4B8C2; max-width: 260px">Open Uniswap, paste the contract below, swap ETH for $FLY. Check the address twice.</p></div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center"><h3 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px"><span style="color: #FFD400">4</span> Reach the lamp</h3><p style="color: #B4B8C2; max-width: 260px">Hold on tight, slap a sticker on the fly and follow the light with the rest of us.</p></div>
+</div>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; border: 2px dashed #FFD400; border-radius: 16px; padding: 20px 24px">
+<div style="min-width: 0"><div style="font-size: 14px; color: #B4B8C2">Contract</div><div style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(15px, 2vw, 22px); overflow-wrap: anywhere">0xF1Y0000000000000000000000000000000DEMO</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<a class="pill" href="#buy" style="border: 1px solid #F5F2E8; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px">Etherscan</a>
+<a class="pill" href="#buy" style="border: 1px solid #F5F2E8; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px">DEXTools chart</a>
+<button class="chip" data-on-click="copy" style="background: #FFD400; color: #000"><span id="copyLabel">Copy</span></button>
+</div>
+</div>
+</div>
+</section>
+</div></div>
+
+<div class="scene" data-s="4"><div class="fit">
+<section id="swarm">
+<div style="max-width: 1320px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div class="rv" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h2 style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(32px, 5vw, 72px); line-height: 1; text-transform: uppercase">Join the<br><span style="color: #FFD400">swarm</span></h2>
+<p style="max-width: 460px; color: #C9C6BC">The swarm lives on X and Telegram. Leave your mark first: click the fly to slap a sticker on it, or pick yours. <span style="color: #FFD400; font-weight: 600"><span id="count">0</span></span> on it so far.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button class="pick" data-on-click="pack.0.add" aria-label="Stick: Halo"><img src="assets/s1.webp" alt=""></button><button class="pick" data-on-click="pack.1.add" aria-label="Stick: GM"><img src="assets/s2.webp" alt=""></button><button class="pick" data-on-click="pack.2.add" aria-label="Stick: To the lamp"><img src="assets/s3.webp" alt=""></button><button class="pick" data-on-click="pack.3.add" aria-label="Stick: HODL"><img src="assets/s4.webp" alt=""></button><button class="pick" data-on-click="pack.4.add" aria-label="Stick: WAGMI"><img src="assets/s5.webp" alt=""></button><button class="pick" data-on-click="pack.5.add" aria-label="Stick: Galaxy eye"><img src="assets/s6.webp" alt=""></button><button class="pick" data-on-click="pack.6.add" aria-label="Stick: 100% buzz"><img src="assets/s7.webp" alt=""></button><button class="pick" data-on-click="pack.7.add" aria-label="Stick: Holy"><img src="assets/s8.webp" alt=""></button>
+<button class="chip" data-on-click="peel" style="background: #000; color: #F5F2E8; border-style: dashed">Peel all off</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px">
+<a class="pill" href="#top" style="border: 1px solid #F5F2E8; padding: 14px 26px; border-radius: 999px; font-weight: 600">X / Twitter</a>
+<a class="pill" href="#top" style="border: 1px solid #F5F2E8; padding: 14px 26px; border-radius: 999px; font-weight: 600">Telegram</a>
+</div>
+</div>
+<div data-on-click="slap" style="flex: 1 1 420px; min-width: 280px; max-width: 720px; position: relative; cursor: pointer">
+<span class="aura" aria-hidden="true" style="background: radial-gradient(closest-side, transparent 28%, #1E5BFF 62%, transparent 84%)"></span>
+<span class="aura" aria-hidden="true" style="background: radial-gradient(closest-side, transparent 28%, #19C2FF 62%, transparent 84%); animation-delay: 3s"></span>
+<span class="aura" aria-hidden="true" style="background: radial-gradient(closest-side, transparent 28%, #FFC400 62%, transparent 84%); animation-delay: 6s"></span>
+<span class="aura" aria-hidden="true" style="background: radial-gradient(closest-side, transparent 28%, #5B6BFF 62%, transparent 84%); animation-delay: 9s"></span>
+<img class="fly lit" src="assets/fly.webp" alt="The fly, covered in the stickers visitors put on it">
+<span id="placed" style="display: contents"></span>
+</div>
+</div>
+</section>
+</div></div>
+
+<div class="scene" data-s="5"><div class="fit">
+<section style="padding: 64px 0 0; display: flex; flex-direction: column; align-items: center">
+<img src="assets/s3.webp" alt="Lamp sticker" style="position: relative; z-index: 1; width: clamp(110px, 14vw, 170px); height: auto; rotate: -8deg; margin-bottom: -70px; filter: drop-shadow(0 6px 0 rgba(0,0,0,.35))">
+<div style="width: 100%; box-sizing: border-box; position: relative; background: #FFD400; color: #000; border-radius: 50% 50% 0 0 / 220px 220px 0 0; padding: 150px 24px 112px; display: flex; flex-direction: column; gap: 32px; align-items: center; text-align: center">
+<img class="dk wide" src="assets/s2.webp" alt="" style="left: 7%; top: 30%; rotate: -12deg">
+<img class="dk wide" src="assets/s4.webp" alt="" style="left: 91%; top: 27%; rotate: 10deg">
+<img class="dk wide" src="assets/s7.webp" alt="" style="left: 11%; top: 74%; rotate: 8deg">
+<img class="dk wide" src="assets/s8.webp" alt="" style="left: 89%; top: 76%; rotate: -9deg">
+<img class="dk wide" src="assets/s6.webp" alt="" style="left: 22%; top: 14%; rotate: 14deg">
+<img class="dk wide" src="assets/s1.webp" alt="" style="left: 78%; top: 13%; rotate: -10deg">
+<h2 style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(28px, 7.4vw, 116px); line-height: 0.98; text-transform: uppercase" class="rv">To the lamp.<br>Not the moon.</h2>
+<a class="pill" href="#buy" data-on-click="to3" style="background: #000; color: #F5F2E8; padding: 20px 40px; border-radius: 999px; font-weight: 600; font-size: 20px">Buy $FLY</a>
+<p style="max-width: 640px; font-size: 15px; color: #2B2400">$FLY is a meme token made for fun. It has no intrinsic value and no promise of financial return. Do not put in money you cannot afford to lose. Concept site: the token, the contract and the links are fictional.</p>
+</div>
+</section>
+</div></div>
+<div class="warp" aria-hidden="true"></div>
+<nav class="dots" aria-label="Sections"><button class="nd" data-s="1" data-on-click="to1" aria-label="Start"></button><button class="nd" data-s="2" data-on-click="to2" aria-label="Six hands"></button><button class="nd" data-s="3" data-on-click="to3" aria-label="How to buy"></button><button class="nd" data-s="4" data-on-click="to4" aria-label="Join the swarm"></button><button class="nd" data-s="5" data-on-click="to5" aria-label="To the lamp"></button><img class="guide" src="assets/fly.webp" alt=""></nav>
+<button class="fwd" data-on-click="fwd"><span id="fwdLabel">Fly on ↓</span></button>
+</div>
+
+
+<script>
+const BL = {"3503d3ceb57e3db3e7f534dc19d5d2d7": "assets/s1.webp", "fc0e37d277378620d859bbfcb23b86ad": "assets/orb_void.webp", "c642f54e91d9b3fcf959f9d9640887bb": "assets/fx6.mp4", "ebd315d5434677c229bf744ba0a6b4c7": "assets/fx1.mp4", "f2b8d22b0c6fe0d358cb4a116a0682a9": "assets/s3.webp", "b172430117f4ad73197f179613a65a13": "assets/fly_anim.webp", "290d5c82d95ebab2cbcc71be75a069ab": "assets/orb_burn.webp", "b4b44486f03a8ba81f479bd492f1a2b7": "assets/s2.webp", "e0d8fcd878df706cec3d0bbe91bc4bf7": "assets/orb_mint.webp", "1f10c7927f7c3f68fe843c25cb408879": "assets/s6.webp", "0fa24804ea34cd96a0d9e7c3b4228d1d": "assets/fly.webm", "b32daa7ab4d43fc4e21bc75e22b91581": "assets/s5.webp", "e74243de3fdf4d17421083a421b1b64e": "assets/orb_halo.webp", "ae86f733003876cc05e5cfb40e0b2f0f": "assets/fly.webp", "c3e5ac6aa94260064140881f9fa12cbf": "assets/orb_arc.webp", "dd2dd6e83322a49d958e4c81191d7324": "assets/s7.webp", "8fbfccfc19150bc106b13826a1010b91": "assets/fx2.mp4", "445bbe56f4c92a90b7f1d23e3f824723": "assets/fx5.mp4", "3b920e0fba6a8c5c2d6817b02ba58d36": "assets/orb_zero.webp", "837dd83742dda07e513907fd9c9624aa": "assets/s8.webp", "176ca148b9e9087aa930623a3564d45c": "assets/s4.webp", "625f6b62e10bef94e24d52e34f04fe1c": "assets/fx4.mp4", "34b75f59a9bc7de8199df54f138c267e": "assets/fx3.mp4"};
+let apply = () => {};
+class DCLogic { constructor() { this.props = {}; } setState(u) { Object.assign(this.state, u); apply(); } }
+
+class Component extends DCLogic {
+go(i) { if (i < 0 || i > 4 || i === this.state.cur) return; this.moved = performance.now(); this.setState({ cur: i, open: false, warp: (i > this.state.cur ? 'f' : 'b') + (this.flip = this.flip ? 0 : 1) }); }
+componentDidMount() {
+this.room();
+// scenes are one screen tall; a scene taller than the screen is scaled down to fit
+this.fit = () => document.querySelectorAll('.scene').forEach((sc) => { const f = sc.firstElementChild; if (f) f.style.setProperty('--fit', Math.min(1, (sc.clientHeight - 160) / f.offsetHeight).toFixed(3)); });
+this.onKey = (e) => { if (e.key === 'ArrowDown' || e.key === 'PageDown') this.go(this.state.cur + 1); if (e.key === 'ArrowUp' || e.key === 'PageUp') this.go(this.state.cur - 1); };
+window.addEventListener('resize', this.fit); window.addEventListener('keydown', this.onKey);
+this.fit(); this.fits = [300, 1500, 4000].map((t) => setTimeout(this.fit, t));
+}
+// screen 2 is a flight through space: stars and dust on a canvas, a dotted route, and six stations whose effect clips and text panels are pinned in the 3D world
+room() {
+const cv = document.querySelector('.room'); if (!cv || !cv.getContext) return; const g = cv.getContext('2d');
+const GAP = 46, X = 9, CY = 6.5, END = GAP * 5 + 110;
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const stars = Array.from({ length: 520 }, () => [-46 + rnd() * 92, -12 + rnd() * 36, -50 + rnd() * (END + 50), 0.6 + rnd() * 1.4]);
+const dust = Array.from({ length: 60 }, () => [-26 + rnd() * 56, 0.5 + rnd() * 13, -40 + rnd() * END, 0.25 + rnd() * 0.7]);
+const route = []; for (let z = -40; z < END; z += 2.2) route.push([3.2 + Math.sin(z * 0.07) * 2.4, 1 + Math.sin(z * 0.045) * 0.8, z]);
+const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let s = this.state.active, last = performance.now();
+const frame = (now) => {
+  this.raf = requestAnimationFrame(frame);
+  const box = cv.getBoundingClientRect();                                                 // draw only while the scene is on screen
+  if (window.innerWidth > 760 ? this.state.cur !== 1 && now - (this.moved || 0) > 1400 : box.bottom < 0 || box.top > window.innerHeight) { last = now; return; }
+  const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+  if (!w || !h) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; const goal = this.state.active, was = s;
+  s = calm ? goal : s + (goal - s) * (1 - Math.exp(-dt * 2.6)); const speed = Math.min(1, Math.abs(goal - s) * 1.6), t = calm ? 0 : now / 1000;
+  const wide = w > h, cx = -1.5 + Math.sin(t * 0.5) * 0.25, cy = 5.4 + Math.sin(t * 0.8) * 0.15 + speed * 1.2, cz = s * GAP - (wide ? 19 : 30);
+  const yaw0 = wide ? 0.33 : 0.3, yaw = yaw0 * (1 - speed * 0.75) + (this.mx || 0) * 0.11, pitch = -0.02 - (this.my || 0) * 0.06, f = (wide ? h : w) * 1.15;
+  const sy = Math.sin(yaw), cyw = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), NEAR = 0.6, FAR = 150;
+  const view = (x, y, z2) => { const dx = x - cx, dy = y - cy, dz = z2 - cz, vx = dx * cyw - dz * sy, vz = dx * sy + dz * cyw; return [vx, dy * cp - vz * sp, dy * sp + vz * cp]; };
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+  // stars: points at rest, streaks along the direction of travel while the camera moves
+  const trail = Math.max(-9, Math.min(9, (s - was) * GAP * 1.6)); g.strokeStyle = g.fillStyle = '#DCE6FF';
+  for (const p of stars) { const v = view(p[0], p[1], p[2]); if (v[2] < NEAR || v[2] > FAR) continue; const x = w / 2 + v[0] / v[2] * f, y = h / 2 - v[1] / v[2] * f, r = Math.min(3, p[3] * 14 / v[2]) * dpr;
+    g.globalAlpha = Math.min(1, 1.15 - v[2] / FAR) * 0.8;
+    if (Math.abs(trail) > 0.15) { const u = view(p[0], p[1], p[2] + trail); if (u[2] < NEAR) continue; g.lineWidth = r; g.beginPath(); g.moveTo(x, y); g.lineTo(w / 2 + u[0] / u[2] * f, h / 2 - u[1] / u[2] * f); g.stroke(); }
+    else g.fillRect(x - r / 2, y - r / 2, r, r); }
+  g.fillStyle = '#FFD400';                                                                  // the dotted route from station to station
+  for (const p of route) { const v = view(p[0], p[1], p[2]); if (v[2] < NEAR || v[2] > 110) continue; const r = Math.min(4.5 * dpr, Math.max(0.6, 0.13 / v[2] * f)); g.globalAlpha = 0.7 * (1 - v[2] / 110) * Math.min(1, (v[2] - NEAR) / 9); g.beginPath(); g.arc(w / 2 + v[0] / v[2] * f, h / 2 - v[1] / v[2] * f, r, 0, 6.2832); g.fill(); }
+  for (const d of dust) { const v = view(d[0], d[1], d[2]); if (v[2] < NEAR || v[2] > FAR) continue; const r = d[3] / v[2] * f, x = w / 2 + v[0] / v[2] * f, y = h / 2 - v[1] / v[2] * f;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, '#FFE9A8'); gr.addColorStop(1, 'transparent'); g.globalAlpha = 0.3 * (1 - v[2] / FAR); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }
+  g.globalAlpha = 1;
+  // pinned to a world point, a page element grows as the camera arrives and slides past as it leaves
+  const pin = (sel, px, py, pz, ref, cap, far, mx, my, keep) => document.querySelectorAll(sel).forEach((el, i) => { const v = view(px, py, i * GAP + pz), vid = el.tagName === 'VIDEO';
+    if (v[2] < 3 || v[2] > far + 30) { el.style.opacity = 0; if (vid && !el.paused) el.pause(); return; }
+    if (vid && el.paused) { const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    const sc = Math.min(cap, ref / v[2]), x = wide ? w / 2 + v[0] / v[2] * f : w * mx, y = wide ? h / 2 - v[1] / v[2] * f : h * my + (1 - sc) * h * 0.2;
+    const lack = keep ? Math.max(0, (el.offsetWidth * sc / 2 + 24) * dpr - x) * Math.max(0, Math.min(1, (2 - sc) / 0.4)) : 0;   // a panel at its station never hangs off the left edge; it is released as it flies past
+    el.style.opacity = Math.min(1, (far + 30 - v[2]) / 30, (v[2] - 3) / 6).toFixed(3);
+    el.style.transform = 'translate(' + ((x + lack) / dpr).toFixed(1) + 'px,' + (y / dpr).toFixed(1) + 'px) translate(-50%,-50%) scale(' + sc.toFixed(3) + ')'; });
+  const dz = wide ? 19 : 30;
+  pin('.fxv', X, CY, 0, 10.5 * Math.sin(yaw0) + dz * Math.cos(yaw0), 2.4, 50, 0.5, 0.33);
+  pin('.holo', -3.5, 6.2, 1, (-2 * Math.sin(yaw0) + (dz + 1) * Math.cos(yaw0)) * (wide ? 1.15 : 1), 3, 20, 0.5, 0.62, wide);
+};
+this.raf = requestAnimationFrame(frame);
+}
+componentWillUnmount() { cancelAnimationFrame(this.raf); this.fits.forEach(clearTimeout); window.removeEventListener('resize', this.fit); window.removeEventListener('keydown', this.onKey); }
+state = { cur: 0, active: 0, open: false, copied: false, placed: [
+{ i: 0, left: '16%', top: '26%', rot: '-9deg' },
+{ i: 7, left: '82%', top: '70%', rot: '8deg' }
+] };
+renderVals() {
+const accent = this.props.accent ?? '#FFD400';
+// Safari and every iOS browser play WebM without its transparency, so they keep the animated image
+const noAlpha = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+const facts = [
+['1 Supply', '1 billion', '#FFC83C', '1,000,000,000 $FLY, all minted at launch. The mint function is gone for good.'],
+['2 Tax', '0% / 0%', '#46D7FF', '0% buy, 0% sell. The only fee you pay is gas.'],
+['3 Liquidity', 'Burned', '#FF8228', '100% of the LP tokens were burned at launch. There is no key left to pull it.'],
+['4 Contract', 'Renounced', '#5A96FF', 'Ownership renounced and source verified on Etherscan. Read it yourself.'],
+['5 Team bag', 'Zero', '#A5ACFF', 'No presale, no team wallet, no vesting cliff waiting for you.'],
+['6 Utility', 'None', '#FFDC5A', 'None, and we will not pretend otherwise. You are buying a fly with a halo.']];
+const addr = '0xF1Y0000000000000000000000000000000DEMO';
+const act = this.state.active, on = {}, scenes = {}, last = this.state.cur === 4;
+for (let i = 0; i < 5; i++) { scenes['s' + (i + 1)] = i === this.state.cur ? 'cur' : i > this.state.cur ? 'ahead' : 'passed'; scenes['to' + (i + 1)] = (e) => { if (e && e.preventDefault) e.preventDefault(); this.go(i); }; }
+facts.forEach((x, i) => { on['c' + (i + 1)] = i === act ? 'on' : ''; on['go' + (i + 1)] = () => this.setState({ active: i }); on['dive' + (i + 1)] = () => this.setState({ active: i, open: true }); });
+const names = ['Halo', 'GM', 'To the lamp', 'HODL', 'WAGMI', 'Galaxy eye', '100% buzz', 'Holy'];
+const srcs = ['3503d3ceb57e3db3e7f534dc19d5d2d7', 'b4b44486f03a8ba81f479bd492f1a2b7', 'f2b8d22b0c6fe0d358cb4a116a0682a9', '176ca148b9e9087aa930623a3564d45c',
+'b32daa7ab4d43fc4e21bc75e22b91581', '1f10c7927f7c3f68fe843c25cb408879', 'dd2dd6e83322a49d958e4c81191d7324', '837dd83742dda07e513907fd9c9624aa'].map((id) => BL[id]);
+const rot = () => Math.round(Math.random() * 30 - 15) + 'deg';
+const put = (o) => this.setState({ placed: this.state.placed.concat(o).slice(-40) });
+return {
+hud: this.state.cur === 1 ? 'hud' : '', warp: this.state.warp || '', cur: this.state.cur, deep: this.state.open ? 1 : 0, ...scenes,
+fwd: () => this.go(last ? 0 : this.state.cur + 1), fwdLabel: last ? 'Back to the start \u2191' : 'Fly on \u2193',
+wmove: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--wx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); el.style.setProperty('--wy', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); this.mx = (e.clientX - r.left) / r.width * 2 - 1; this.my = (e.clientY - r.top) / r.height * 2 - 1; },
+// one notch of the wheel = one scene; the lock stops a single long swipe from skipping several
+wheel: (e) => { const now = Date.now(); if (window.innerWidth <= 760 || Math.abs(e.deltaY) < 8 || now - (this.lock || 0) < 1100) return; this.lock = now; const d = e.deltaY > 0 ? 1 : -1, a = this.state.active + d; if (this.state.cur === 1 && a >= 0 && a <= 5) this.setState({ active: a }); else this.go(this.state.cur + d); },
+mode: this.state.open ? 'deep' : '',
+ox: [50, 11.9, 11.9, 50, 88.1, 88.1][act] + '%', oy: [6, 28, 72, 94, 72, 28][act] + '%',
+big: BL[['ebd315d5434677c229bf744ba0a6b4c7', '8fbfccfc19150bc106b13826a1010b91', '34b75f59a9bc7de8199df54f138c267e', '625f6b62e10bef94e24d52e34f04fe1c', '445bbe56f4c92a90b7f1d23e3f824723', 'c642f54e91d9b3fcf959f9d9640887bb'][act]],
+next: () => this.setState({ active: (act + 1) % 6 }), prev: () => this.setState({ active: (act + 5) % 6 }), sk: 'k' + act % 2,
+stops: facts.map((x, i) => ({ clip: BL[['ebd315d5434677c229bf744ba0a6b4c7', '8fbfccfc19150bc106b13826a1010b91', '34b75f59a9bc7de8199df54f138c267e', '625f6b62e10bef94e24d52e34f04fe1c', '445bbe56f4c92a90b7f1d23e3f824723', 'c642f54e91d9b3fcf959f9d9640887bb'][i]], label: x[0], val: x[1], desc: x[3], hue: x[2], on: i === act ? 'on' : '', go: () => this.setState({ active: i }) })),
+accent, ...on, cap: facts[act][0], val: facts[act][1], hue: facts[act][2], desc: facts[act][3],
+copyLabel: this.state.copied ? 'Copied' : 'Copy',
+copy: () => { try { navigator.clipboard.writeText(addr).then(() => this.setState({ copied: true }), () => {}); } catch (e) {} },   // says Copied only if the browser really copied
+hold: () => { this.held = true; }, free: () => { this.held = false; },
+placed: this.state.placed.map((o) => ({ ...o, src: srcs[o.i] })),
+pack: names.map((name, i) => ({ name: 'Stick: ' + name, src: srcs[i], add: () => put({ i,
+left: Math.round(10 + Math.random() * 80) + '%', top: Math.round(10 + Math.random() * 80) + '%', rot: rot() }) })),
+count: this.state.placed.length,
+alphaVideo: !noAlpha,
+noAlphaVideo: noAlpha,
+peel: () => this.setState({ placed: [] }),
+slap: (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+const pct = (v, size) => Math.max(6, Math.min(94, Math.round(v / size * 100))) + '%';
+put({ i: Math.floor(Math.random() * srcs.length), left: pct(e.clientX - r.left, r.width), top: pct(e.clientY - r.top, r.height), rot: rot() });
+},
+move: (e) => {
+const el = e.currentTarget, r = el.getBoundingClientRect();
+const x = e.clientX - r.left, y = e.clientY - r.top;
+el.style.setProperty('--mx', (x / r.width * 2 - 1).toFixed(3));
+el.style.setProperty('--my', (y / r.height * 2 - 1).toFixed(3));
+el.style.setProperty('--px', x.toFixed(0));
+el.style.setProperty('--py', y.toFixed(0));
+},
+rest: (e) => { const st = e.currentTarget.style; st.setProperty('--mx', 0); st.setProperty('--my', 0); st.setProperty('--px', -200); st.setProperty('--py', -200); }
+};
+}
+}
+
+const c = new Component(), $ = (q) => document.querySelector(q), $$ = (q) => document.querySelectorAll(q);
+const pick = (v, path) => path.split('.').reduce((o, k) => o && o[k], v);
+let shown = 0;
+apply = () => { const v = c.renderVals();
+  $$('[data-s]').forEach((el) => { el.classList.remove('cur', 'ahead', 'passed'); el.classList.add(v['s' + el.dataset.s]); });
+  const w = $('.world'); w.classList.toggle('hud', !!v.hud); w.style.setProperty('--z', v.cur); w.style.setProperty('--d', v.deep);
+  $('.warp').className = 'warp ' + v.warp;
+  $('#fwdLabel').textContent = v.fwdLabel; $('#copyLabel').textContent = v.copyLabel; $('#count').textContent = v.count;
+  $$('[data-stop]').forEach((el) => el.classList.toggle('on', +el.dataset.stop === c.state.active));
+  const box = $('#placed'); if (v.placed.length < shown || v.placed.length >= 40) { box.textContent = ''; shown = 0; }
+  v.placed.slice(shown).forEach((o) => { const im = new Image(); im.className = 'st'; im.src = o.src; im.alt = ''; Object.assign(im.style, { left: o.left, top: o.top, rotate: o.rot }); box.appendChild(im); }); shown = v.placed.length; };
+const v0 = c.renderVals(); $$('[data-if]').forEach((el) => { if (!v0[el.dataset.if]) el.remove(); });
+['click', 'mousemove', 'mouseleave', 'wheel'].forEach((ev) => $$('[data-on-' + ev + ']').forEach((el) => el.addEventListener(ev, (e) => {
+  if (ev === 'click' && window.innerWidth <= 760 && el.matches('a[href^="#"]')) return;      // phones scroll the page: let the anchor do it
+  const f = pick(c.renderVals(), el.getAttribute('data-on-' + ev)); if (f) f(e); }, { passive: ev !== 'click' })));
+// placeholder links have nowhere to go: without this the browser would scroll the one-screen world to the anchor
+$$('a[href^="#"]').forEach((el) => el.addEventListener('click', (e) => { if (window.innerWidth > 760) e.preventDefault(); }));
+c.componentDidMount(); apply();
+</script>
+</body>
+</html>
